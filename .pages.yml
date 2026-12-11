@@ -105,21 +105,28 @@ content:
           - { name: interests, type: string, list: true }
           - { name: funFacts, label: Fun facts, type: string, list: true }
 
-  - name: playlists
-    label: Playlists
+  - name: now
+    label: Right now
     type: file
-    path: src/data/playlists.json
+    path: src/data/now.json
     fields:
       - { name: heading, type: string }
       - { name: subtitle, type: string }
-      - name: currentFavourite
-        label: Current favourite song
+      - name: song
+        label: On repeat right now
         type: object
         fields:
           - { name: title, type: string }
           - { name: artist, type: string }
-          - { name: youtube, label: YouTube link, type: string }
+          - { name: link, label: YouTube link, type: string }
           - { name: cover, type: image }
+      - name: currently
+        label: "Currently… (Watching, Reading...)"
+        type: object
+        list: true
+        fields:
+          - { name: label, label: "Label (e.g. Watching)", type: string }
+          - { name: value, label: "What", type: string }
       - name: playlists
         type: object
         list: true
@@ -127,6 +134,22 @@ content:
           - { name: name, type: string }
           - { name: cover, type: image }
           - { name: link, label: YouTube Music link, type: string }
+      - name: recentlyFinished
+        label: Recently finished
+        type: object
+        fields:
+          - { name: kind, label: "Type (Show, Book, Movie)", type: string }
+          - { name: title, type: string }
+          - { name: take, label: One-line take, type: string }
+          - { name: image, label: "Poster / cover (optional)", type: image }
+      - name: obsession
+        label: Current obsession
+        type: object
+        fields:
+          - { name: title, type: string }
+          - { name: note, label: "Why (optional)", type: string }
+          - { name: image, label: "Photo (optional)", type: image }
+      - { name: hotTake, label: Hot take, type: text }
 
   - name: gallery
     label: Unposted (gallery)

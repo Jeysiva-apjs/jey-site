@@ -11,7 +11,7 @@ Jey's personal link-in-bio site — space theme, mobile-first. Built with [Astro
 | Movies | `/movies` | `src/content/movies/*.md` (one file per movie) |
 | Perfumes | `/perfumes` | `src/content/perfumes/*.md` (one file per perfume) |
 | Unposted | `/unposted` | `src/data/gallery.json` + images in `public/uploads/` |
-| Playlists | `/playlists` | `src/data/playlists.json` |
+| Right now | `/now` | `src/data/now.json` |
 | Wishlist | `/wishlist` | `src/data/gifts.json` |
 
 ## Updating content (easiest: phone)

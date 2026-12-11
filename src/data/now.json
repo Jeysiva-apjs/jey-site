@@ -1,0 +1,57 @@
+{
+  "heading": "Right now",
+  "subtitle": "What I’m into these days.",
+  "song": {
+    "title": "[Song title]",
+    "artist": "[Artist]",
+    "link": "https://www.youtube.com/watch?v=YOUR_VIDEO_ID",
+    "cover": ""
+  },
+  "currently": [
+    {
+      "label": "Watching",
+      "value": "[Show]"
+    },
+    {
+      "label": "Reading",
+      "value": "[Book]"
+    },
+    {
+      "label": "Learning",
+      "value": "[Skill]"
+    },
+    {
+      "label": "On my mind",
+      "value": "[Anything]"
+    }
+  ],
+  "playlists": [
+    {
+      "name": "[Playlist name]",
+      "cover": "",
+      "link": "https://music.youtube.com/playlist?list=YOUR_PLAYLIST_ID"
+    },
+    {
+      "name": "[Playlist name]",
+      "cover": "",
+      "link": "https://music.youtube.com/playlist?list=YOUR_PLAYLIST_ID"
+    },
+    {
+      "name": "[Playlist name]",
+      "cover": "",
+      "link": "https://music.youtube.com/playlist?list=YOUR_PLAYLIST_ID"
+    }
+  ],
+  "recentlyFinished": {
+    "kind": "Show",
+    "title": "[Title]",
+    "take": "[One-line take]",
+    "image": ""
+  },
+  "obsession": {
+    "title": "[Thing you can’t stop]",
+    "note": "[Why]",
+    "image": ""
+  },
+  "hotTake": "[Your unpopular opinion]"
+}
