@@ -6,16 +6,16 @@ const apps = [
   { href: '/about', label: 'About', icon: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>' },
   { href: '/unposted', label: 'Unposted', icon: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>' },
   { href: '/playlists', label: 'Playlists', icon: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>' },
-  { href: '/movies', label: 'Movies', icon: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M7 6l2-3M13 6l2-3"/>' },
-  { href: '/perfumes', label: 'Perfumes', icon: '<rect x="6" y="9" width="12" height="12" rx="3"/><path d="M10 9V6h4v3M12 3v3"/>' },
-  { href: '/wishlist', label: 'Gifts', icon: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/>' },
+  { href: '/movies', label: 'Movies', icon: '<path d="M6 9h12l-1.6 11.1a1 1 0 01-1 .9H8.6a1 1 0 01-1-.9L6 9z"/><path d="M10 9l.4 12M14 9l-.4 12"/><path d="M6.5 9a2.5 2.5 0 011.2-4.4A2.8 2.8 0 0112 3a2.8 2.8 0 014.3 1.6A2.5 2.5 0 0117.5 9"/>' },
+  { href: '/perfumes', label: 'Perfumes', icon: '<rect x="5" y="10" width="11" height="11" rx="2.5"/><path d="M8.5 10V7h4v3M12.5 8h2.5"/><path d="M18.8 6.8v.01M21 8.6v.01M18.8 10.4v.01M21 5v.01" stroke-width="3" stroke-linecap="round"/>' },
+  { href: '/wishlist', label: 'Wishlist', icon: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/>' },
 ];
 const s = site.socials;
 const dock = [
   { href: s.instagram, label: 'Instagram', icon: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>' },
   { href: s.linkedin, label: 'LinkedIn', icon: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/>' },
-  { href: s.github, label: 'GitHub', icon: '<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 8v8M18 10c0 4-6 3-10 6"/>' },
   { href: `mailto:${s.email}`, label: 'Email', icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>' },
+  { href: s.anonymous, label: 'Send me an anonymous message', icon: '<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M10 9.5a2 2 0 113 1.7c-.6.4-1 .8-1 1.5"/><path d="M12 15.5v.01" stroke-width="2.4" stroke-linecap="round"/>' },
 ];
 ---
 <Base dimStars={false}>

@@ -16,9 +16,7 @@ const label = (v: string) => v.charAt(0) + v.slice(1).toLowerCase();
 
 {favourite && (
   <div class="card feature fav">
-    {favourite.image
-      ? <img class="thumb poster" src={favourite.image} alt="" />
-      : <span class="thumb poster ph"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" stroke-width="1.6" aria-hidden="true" set:html={icon} /></span>}
+    {favourite.image && <img class="thumb poster" src={favourite.image} alt="" />}
     <div class="favtext">
       <span class="label star"><svg width="14" height="14" viewBox="0 0 24 24" fill="var(--glow)" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>ALL-TIME FAVOURITE</span>
       <b class="ftitle">{favourite.title}</b>
@@ -37,7 +35,7 @@ const label = (v: string) => v.charAt(0) + v.slice(1).toLowerCase();
 <ul class="list">
   {items.map((m) => (
     <li class="card item" data-v={m.verdict}>
-      {m.image ? <img class="thumb mini" src={m.image} alt="" /> : <span class="thumb mini" aria-hidden="true"></span>}
+      {m.image && <img class="thumb mini" src={m.image} alt="" />}
       <div class="itext">
         <b>{m.title}</b>
         {m.meta && <span class="muted xs">{m.meta}</span>}

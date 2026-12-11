@@ -13,7 +13,7 @@ const fav = pl.currentFavourite;
     </div>
 
     <a class="card feature fav" href={fav.youtube} target="_blank" rel="noopener">
-      {fav.cover ? <img class="thumb cov" src={fav.cover} alt="" /> : <span class="thumb cov" aria-hidden="true"></span>}
+      {fav.cover && <img class="thumb cov" src={fav.cover} alt="" />}
       <span class="ftext">
         <span class="label">CURRENT FAVOURITE</span>
         <b>{fav.title}</b>
@@ -26,7 +26,7 @@ const fav = pl.currentFavourite;
     <div class="grid">
       {pl.playlists.map((p) => (
         <a class="tile" href={p.link} target="_blank" rel="noopener">
-          {p.cover ? <img src={p.cover} alt="" /> : <span class="blank" aria-hidden="true"></span>}
+          {p.cover ? <img src={p.cover} alt="" /> : <span class="blank" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.4"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>}
           <span class="name"><b>{p.name}</b>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
           </span>
@@ -46,6 +46,7 @@ const fav = pl.currentFavourite;
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; }
   .tile { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--text); }
+  .blank { display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--glow) 18%, #0b0a26) !important; }
   .tile img, .blank { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; border: 1px solid rgba(165,243,252,.18); background: rgba(255,255,255,.06); }
   .name { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 14px; }
 </style>
