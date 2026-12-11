@@ -15,12 +15,16 @@
     ],
     "experience": [
       {
+        "title": "EY",
+        "detail": "2026-Present"
+      },
+      {
         "title": "IBS Software",
-        "detail": "Cruise booking systems · 2025–2026"
+        "detail": "Cruise booking application · 2025–2026"
       },
       {
         "title": "Aptean",
-        "detail": "ERP engineering · 2021–2024"
+        "detail": "ERP application · 2021–2024"
       },
       {
         "title": "Thiagarajar College of Engineering",
