@@ -19,7 +19,7 @@ async function takenOn(p: Photo): Promise<Date | null> {
     return d instanceof Date && !isNaN(+d) ? d : null;
   } catch { return null; }
 }
-const fmt = (d: Date | null) => d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) // EXIF and CMS dates are both read as plain dates (UTC) : '';
+const fmt = (d: Date | null) => d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : ''; // EXIF and CMS dates are both read as plain dates (UTC)
 
 // Newest first; photos with no date keep their order at the end
 const dated = await Promise.all(raw.map(async (p, i) => ({ ...p, d: await takenOn(p), i })));
