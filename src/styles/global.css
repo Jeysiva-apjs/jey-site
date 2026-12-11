@@ -4,7 +4,7 @@
   --muted: #94a3b8;
   --soft: #cbd5e1;
   --cyan: #67e8f9;
-  --glass: rgba(255, 255, 255, .05);
+  --glass: rgba(16, 18, 32, .92);
   --line: rgba(165, 243, 252, .2);
   --green: #15803d;
   --red: #b91c1c;
@@ -21,6 +21,8 @@ img { display: block; max-width: 100%; }
 /* Starfield behind everything */
 .stars { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
 .stars span { position: absolute; border-radius: 50%; background: #fff; animation: tw ease-in-out infinite; }
+.stars.dim { opacity: .35; }
+.stars.dim .shooting { display: none; }
 .shooting { position: absolute; left: 85%; top: 10%; width: 110px; height: 2px; border-radius: 2px;
   background: linear-gradient(90deg, #fff, transparent); transform-origin: left center; opacity: 0;
   animation: ss 7s ease-out 1.5s infinite; }

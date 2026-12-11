@@ -2,8 +2,8 @@
 import '../styles/global.css';
 import site from '../data/site.json';
 
-interface Props { title?: string; description?: string; }
-const { title, description = site.welcome } = Astro.props;
+interface Props { title?: string; description?: string; dimStars?: boolean; }
+const { title, description = site.welcome, dimStars = true } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 
 // Same star pattern on every page (seeded, so it never jumps between pages)
@@ -30,7 +30,7 @@ const stars = Array.from({ length: 90 }, () => {
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" />
   </head>
   <body style={`--glow:${site.glow}`}>
-    <div class="stars" aria-hidden="true">
+    <div class:list={["stars", { dim: dimStars }]} aria-hidden="true">
       {stars.map((s) => <span style={s}></span>)}
       <i class="shooting"></i>
     </div>
