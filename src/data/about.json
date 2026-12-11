@@ -1,26 +1,58 @@
 {
   "fullName": "Jeysiva A P",
   "role": "JAVA BACKEND DEV · CHENNAI",
-  "photo": "",
-  "resume": "/uploads/resume.pdf",
+  "resume": "/uploads/JEYSIVA_RESUME.pdf",
   "professional": {
-    "bio": "Java backend developer building booking systems with Spring Boot, Kafka and microservices.",
-    "stack": ["Java", "Spring Boot", "Kafka", "Microservices", "MySQL", "Spring AI"],
+    "bio": "I'm a Java backend developer with about four and a half years of experience, mostly in Spring Boot microservices, and I've also done some React frontend work.",
+    "stack": [
+      "Java",
+      "Spring Boot",
+      "Kafka",
+      "Microservices",
+      "MySQL",
+      "Spring AI",
+      "React.js"
+    ],
     "experience": [
-      { "title": "IBS Software", "detail": "Cruise booking systems · 2025–2026" },
-      { "title": "Aptean", "detail": "ERP engineering · 2021–2024" },
-      { "title": "Thiagarajar College of Engineering", "detail": "B.E. Computer Science · 2017–2021" }
+      {
+        "title": "IBS Software",
+        "detail": "Cruise booking systems · 2025–2026"
+      },
+      {
+        "title": "Aptean",
+        "detail": "ERP engineering · 2021–2024"
+      },
+      {
+        "title": "Thiagarajar College of Engineering",
+        "detail": "B.E. Computer Science · 2017–2021"
+      }
     ]
   },
   "personal": {
-    "bio": "Madurai boy living in Chennai. I review movies and perfumes, and keep a playlist for every mood.",
+    "bio": "I'm Jey, from Madurai. I love chai and watching movies.",
     "facts": [
-      { "label": "Home town", "value": "Madurai" },
-      { "label": "Living in", "value": "Chennai" },
-      { "label": "Speaks", "value": "Tamil, English" },
-      { "label": "Fuelled by", "value": "[Your go-to drink]" }
+      {
+        "label": "Home town",
+        "value": "Madurai"
+      },
+      {
+        "label": "Living in",
+        "value": "Chennai"
+      },
+      {
+        "label": "Speaks",
+        "value": "Tamil, English"
+      },
+      {
+        "label": "Fuelled by",
+        "value": "Chaai"
+      }
     ],
-    "interests": ["Movies", "Perfumes", "Playlists", "Fitness"],
-    "funFacts": ["[Fun fact one]", "[Fun fact two]", "[Fun fact three]"]
+    "interests": [
+      "Movies",
+      "Perfumes",
+      "Songs",
+      "Fitness"
+    ]
   }
 }
