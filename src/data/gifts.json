@@ -1,12 +1,20 @@
 {
   "heading": "Wishlist",
   "title": "Don’t be shy.",
-  "message": "Gift me anything. I won’t say no. I physically can’t. Sadly, it’s a medical condition.",
+  "message": "Gift me anything. I won’t say no. I physically can’t. Sadly... it's a medical condition :)",
   "button": "Make Jey happy",
   "gifts": [
-    { "name": "[Gift idea]", "link": "https://www.amazon.in/" },
-    { "name": "[Gift idea]", "link": "https://www.amazon.in/" },
-    { "name": "[Gift idea]", "link": "https://www.amazon.in/" },
-    { "name": "[Gift idea]", "link": "https://www.amazon.in/" }
+    {
+      "name": "Afnan Turathi Electric",
+      "link": "https://www.perfumenetwork.in/collections/aroma-of-middle-east/products/afnan-turathi-electric-eau-de-parfum-for-men"
+    },
+    {
+      "name": "G-Shock ",
+      "link": "https://www.amazon.in/G-Shock-GAC-2500-1ADR-Analog-Black-Watch/dp/B0HQCYD83J/ref=sr_1_1_sspa?crid=CRNYCAE253VE&dib=eyJ2IjoiMSJ9.Bg4GFBN7ZgALTDqPKIMH0r7IbXLh9I-zXZflKn9w2rLtRfaHpXFE7IFnIAyjzm-0CsapFpoOyuwfZ8oSs_1_dhgFAWlotPah-14O_wzYCaJqnLXtyVLcrGjKHvmJY0IGLmv0_vVKaN1mBPYeCudL5iqwHHQ_95CVG8nwWp2XkyN7wMT24S4Wwu3E5fBdps3Uexwhl6GgjfjX0nAqChimO4hKw2pafIvmyF9nvXLaI3wMdJTRy9ry-ccuLU0EYpu362-t0o1TVxCe_83LB1vRP6D9F4EEL07UGAF58Acf6Eg.Ut9O8AbmsUX-D6kfERj554k8iQYtCH_mKIhVKuKxbYk&dib_tag=se&keywords=casio+gshock&qid=1797003974&sprefix=casio+gsoc%2Caps%2C378&sr=8-1-spons&aref=XhVPaoVhfL&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&psc=1"
+    },
+    {
+      "name": "LA Vibes",
+      "link": "https://ababelperfumes.com/products/la-vibes"
+    }
   ]
 }
