@@ -1,0 +1,25 @@
+{
+  "fullName": "Jeysiva A P",
+  "role": "JAVA BACKEND DEV · CHENNAI",
+  "resume": "/uploads/resume.pdf",
+  "professional": {
+    "bio": "Java backend developer building booking systems with Spring Boot, Kafka and microservices.",
+    "stack": ["Java", "Spring Boot", "Kafka", "Microservices", "MySQL", "Spring AI"],
+    "experience": [
+      { "title": "IBS Software", "detail": "Cruise booking systems · 2025–2026" },
+      { "title": "Aptean", "detail": "ERP engineering · 2021–2024" },
+      { "title": "Thiagarajar College of Engineering", "detail": "B.E. Computer Science · 2017–2021" }
+    ]
+  },
+  "personal": {
+    "bio": "Madurai boy living in Chennai. I review movies and perfumes, and keep a playlist for every mood.",
+    "facts": [
+      { "label": "Home town", "value": "Madurai" },
+      { "label": "Living in", "value": "Chennai" },
+      { "label": "Speaks", "value": "Tamil, English" },
+      { "label": "Fuelled by", "value": "[Your go-to drink]" }
+    ],
+    "interests": ["Movies", "Perfumes", "Playlists", "Fitness"],
+    "funFacts": ["[Fun fact one]", "[Fun fact two]", "[Fun fact three]"]
+  }
+}

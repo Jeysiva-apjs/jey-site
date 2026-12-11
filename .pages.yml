@@ -1,0 +1,158 @@
+# Pages CMS config — https://pagescms.org
+# Lets you edit the site from a simple form (works on your phone).
+
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: movies
+    label: Movies
+    type: collection
+    path: src/content/movies
+    view:
+      fields: [title, verdict, date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: verdict
+        label: Verdict
+        type: select
+        options: { values: [WATCH, SKIP] }
+        required: true
+      - { name: genre, label: Genre, type: string }
+      - { name: year, label: Year, type: string }
+      - { name: take, label: One-line take, type: string }
+      - { name: poster, label: Poster, type: image }
+      - { name: date, label: Date watched, type: date }
+      - { name: favourite, label: All-time favourite?, type: boolean }
+      - { name: rewatched, label: "Rewatched (favourite only, e.g. 7 times)", type: string }
+
+  - name: perfumes
+    label: Perfumes
+    type: collection
+    path: src/content/perfumes
+    view:
+      fields: [name, verdict, date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - name: verdict
+        label: Verdict
+        type: select
+        options: { values: [BUY, SKIP] }
+        required: true
+      - { name: brand, label: Brand, type: string }
+      - { name: notes, label: Notes, type: string }
+      - { name: bestFor, label: Best for, type: string }
+      - { name: lasts, label: "Lasts (e.g. 8h)", type: string }
+      - { name: take, label: One-line take, type: string }
+      - { name: image, label: Photo, type: image }
+      - { name: date, label: Date tried, type: date }
+      - { name: favourite, label: Signature scent?, type: boolean }
+
+  - name: home
+    label: Home screen
+    type: file
+    path: src/data/site.json
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: status, label: Status line, type: string }
+      - { name: welcome, label: Welcome line, type: string }
+      - { name: glow, label: "Glow colour (hex)", type: string }
+      - name: socials
+        label: Social links
+        type: object
+        fields:
+          - { name: instagram, type: string }
+          - { name: linkedin, type: string }
+          - { name: github, type: string }
+          - { name: email, type: string }
+
+  - name: about
+    label: About
+    type: file
+    path: src/data/about.json
+    fields:
+      - { name: fullName, label: Full name, type: string }
+      - { name: role, label: Role line, type: string }
+      - { name: resume, label: Resume (PDF), type: file }
+      - name: professional
+        label: Professional
+        type: object
+        fields:
+          - { name: bio, type: text }
+          - { name: stack, label: Tech stack, type: string, list: true }
+          - name: experience
+            type: object
+            list: true
+            fields:
+              - { name: title, type: string }
+              - { name: detail, type: string }
+      - name: personal
+        label: Personal
+        type: object
+        fields:
+          - { name: bio, type: text }
+          - name: facts
+            label: Quick facts
+            type: object
+            list: true
+            fields:
+              - { name: label, type: string }
+              - { name: value, type: string }
+          - { name: interests, type: string, list: true }
+          - { name: funFacts, label: Fun facts, type: string, list: true }
+
+  - name: playlists
+    label: Playlists
+    type: file
+    path: src/data/playlists.json
+    fields:
+      - { name: heading, type: string }
+      - { name: subtitle, type: string }
+      - name: currentFavourite
+        label: Current favourite song
+        type: object
+        fields:
+          - { name: title, type: string }
+          - { name: artist, type: string }
+          - { name: youtube, label: YouTube link, type: string }
+          - { name: cover, type: image }
+      - name: playlists
+        type: object
+        list: true
+        fields:
+          - { name: name, type: string }
+          - { name: cover, type: image }
+          - { name: link, label: YouTube Music link, type: string }
+
+  - name: gallery
+    label: Unposted (gallery)
+    type: file
+    path: src/data/gallery.json
+    fields:
+      - { name: heading, type: string }
+      - { name: subtitle, type: string }
+      - name: photos
+        type: object
+        list: true
+        fields:
+          - { name: image, type: image }
+          - { name: alt, label: "Description (for screen readers)", type: string }
+
+  - name: gifts
+    label: Wishlist
+    type: file
+    path: src/data/gifts.json
+    fields:
+      - { name: heading, type: string }
+      - { name: title, type: string }
+      - { name: message, type: text }
+      - { name: button, label: Button text, type: string }
+      - name: gifts
+        type: object
+        list: true
+        fields:
+          - { name: name, type: string }
+          - { name: link, label: Shop link, type: string }

@@ -1,0 +1,77 @@
+---
+// Shared layout for Movies and Perfumes
+interface Item { title: string; meta?: string; verdict: string; image?: string; take?: string; }
+interface Props {
+  tag: string; heading: string; subtitle: string;
+  verdicts: [string, string];               // e.g. ['WATCH', 'SKIP']
+  favourite?: Item & { extra?: string };
+  items: Item[];
+  icon: string;
+}
+const { tag, heading, subtitle, verdicts, favourite, items, icon } = Astro.props;
+const label = (v: string) => v.charAt(0) + v.slice(1).toLowerCase();
+---
+<h1 class="page">{heading}</h1>
+<p class="sub" style="margin-top:-8px">{subtitle}</p>
+
+{favourite && (
+  <div class="card feature fav">
+    {favourite.image
+      ? <img class="thumb poster" src={favourite.image} alt="" />
+      : <span class="thumb poster ph"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" stroke-width="1.6" aria-hidden="true" set:html={icon} /></span>}
+    <div class="favtext">
+      <span class="label star"><svg width="14" height="14" viewBox="0 0 24 24" fill="var(--glow)" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>ALL-TIME FAVOURITE</span>
+      <b class="ftitle">{favourite.title}</b>
+      {favourite.meta && <span class="muted small">{favourite.meta}</span>}
+      {favourite.extra && <span class="small">{favourite.extra}</span>}
+      {favourite.take && <span class="soft small">{favourite.take}</span>}
+    </div>
+  </div>
+)}
+
+<div class="chips" role="group" aria-label="Filter by verdict">
+  <button type="button" class="chip" data-f="ALL" aria-pressed="true">All</button>
+  {verdicts.map((v) => <button type="button" class="chip" data-f={v} aria-pressed="false">{label(v)}</button>)}
+</div>
+
+<ul class="list">
+  {items.map((m) => (
+    <li class="card item" data-v={m.verdict}>
+      {m.image ? <img class="thumb mini" src={m.image} alt="" /> : <span class="thumb mini" aria-hidden="true"></span>}
+      <div class="itext">
+        <b>{m.title}</b>
+        {m.meta && <span class="muted xs">{m.meta}</span>}
+        {m.take && <span class="soft small">{m.take}</span>}
+      </div>
+      <span class={`badge ${m.verdict}`}>{m.verdict}</span>
+    </li>
+  ))}
+  {items.length === 0 && <li class="muted small">Nothing here yet.</li>}
+</ul>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-f]');
+  chips.forEach((c) => c.addEventListener('click', () => {
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    document.querySelectorAll<HTMLElement>('[data-v]').forEach((li) => {
+      li.hidden = c.dataset.f !== 'ALL' && li.dataset.v !== c.dataset.f;
+    });
+  }));
+</script>
+
+<style>
+  .fav { padding: 16px; display: flex; gap: 14px; }
+  .poster { width: 92px; height: 132px; }
+  .favtext { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .star { display: flex; align-items: center; gap: 6px; }
+  .ftitle { font-size: 18px; }
+  .small { font-size: 13px; line-height: 1.4; }
+  .xs { font-size: 12px; }
+  .soft { color: var(--soft); }
+  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .item { padding: 12px; display: flex; gap: 12px; align-items: center; }
+  .item[hidden] { display: none; }
+  .mini { width: 48px; height: 68px; border-radius: 8px; }
+  .itext { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .itext b { font-size: 15px; }
+</style>

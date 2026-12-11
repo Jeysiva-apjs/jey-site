@@ -1,0 +1,12 @@
+{
+  "heading": "Wishlist",
+  "title": "Don’t be shy.",
+  "message": "Gift me anything. I won’t say no. I physically can’t. Sadly, it’s a medical condition.",
+  "button": "Make Jey happy",
+  "gifts": [
+    { "name": "[Gift idea]", "link": "https://www.amazon.in/" },
+    { "name": "[Gift idea]", "link": "https://www.amazon.in/" },
+    { "name": "[Gift idea]", "link": "https://www.amazon.in/" },
+    { "name": "[Gift idea]", "link": "https://www.amazon.in/" }
+  ]
+}

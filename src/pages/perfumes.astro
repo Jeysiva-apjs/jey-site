@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import TopBar from '../components/TopBar.astro';
+import Reviews from '../components/Reviews.astro';
+import { getCollection } from 'astro:content';
+
+const all = await getCollection('perfumes');
+const byDate = (a: any, b: any) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0);
+const fav = all.find((p) => p.data.favourite)?.data;
+const items = all.filter((p) => !p.data.favourite).sort(byDate).map(({ data: d }) => ({
+  title: d.name,
+  meta: [d.brand, d.bestFor && `Best for ${d.bestFor}`].filter(Boolean).join(' · '),
+  verdict: d.verdict, image: d.image, take: d.take,
+}));
+---
+<Base title="Perfumes">
+  <main class="screen">
+    <TopBar tag="Perfumes" />
+    <Reviews
+      tag="Perfumes"
+      heading="Buy or skip"
+      subtitle="Sniffed, worn, judged. Always test first."
+      verdicts={['BUY', 'SKIP']}
+      favourite={fav && {
+        title: fav.name, meta: [fav.brand, fav.notes].filter(Boolean).join(' · '), verdict: fav.verdict, image: fav.image, take: fav.take,
+        extra: ['My signature scent', fav.lasts && `Lasts ${fav.lasts}`].filter(Boolean).join(' · '),
+      }}
+      items={items}
+      icon='<rect x="6" y="9" width="12" height="12" rx="3"/><path d="M10 9V6h4v3M12 3v3"/>'
+    />
+  </main>
+</Base>
