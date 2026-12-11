@@ -4,7 +4,7 @@ import TopBar from '../components/TopBar.astro';
 import g from '../data/gallery.json';
 
 // Photos alternate between two columns (masonry feel)
-const photos: { image: string; alt?: string }[] = g.photos;
+const photos: { image: string; alt?: string }[] = (g as any).photos ?? [];
 const indexed = photos.map((p, i) => ({ ...p, i }));
 const cols = [indexed.filter((p) => p.i % 2 === 0), indexed.filter((p) => p.i % 2 === 1)];
 ---

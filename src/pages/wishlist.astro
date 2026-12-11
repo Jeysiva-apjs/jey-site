@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import TopBar from '../components/TopBar.astro';
 import g from '../data/gifts.json';
+const gifts: any[] = (g as any).gifts ?? [];
 const colors = ['#0f766e', '#be185d', '#4338ca', '#b45309', '#7c2d12', '#581c87'];
 ---
 <Base title="Wishlist">
@@ -15,7 +16,7 @@ const colors = ['#0f766e', '#be185d', '#4338ca', '#b45309', '#7c2d12', '#581c87'
     </div>
 
     <ul class="list">
-      {g.gifts.map((x, i) => (
+      {gifts.map((x: any, i: number) => (
         <li>
           <a class="card gift" href={x.link} target="_blank" rel="noopener">
             <span class="tile" style={`background:${colors[i % colors.length]}`} aria-hidden="true">
