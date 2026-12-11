@@ -1,6 +1,6 @@
 {
   "fullName": "Jeysiva A P",
-  "role": "JAVA BACKEND DEV · CHENNAI",
+  "role": "JAVA BACKEND DEV ",
   "resume": "/uploads/JEYSIVA_RESUME.pdf",
   "professional": {
     "bio": "I'm a Java backend developer with about four and a half years of experience, mostly in Spring Boot microservices, and I've also done some React frontend work.",
@@ -11,7 +11,7 @@
       "Microservices",
       "MySQL",
       "Spring AI",
-      "React.js"
+      "React"
     ],
     "experience": [
       {
@@ -49,7 +49,8 @@
       }
     ],
     "interests": [
-      "Movies",
+      "Coding",
+      "Movies/Series",
       "Perfumes",
       "Songs",
       "Fitness"
