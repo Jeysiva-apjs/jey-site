@@ -163,7 +163,8 @@ content:
         list: true
         fields:
           - { name: image, type: image }
-          - { name: alt, label: "Description (for screen readers)", type: string }
+          - { name: alt, label: Description, type: string }
+          - { name: date, label: "Date (leave empty to use the date the photo was taken)", type: date }
 
   - name: gifts
     label: Wishlist

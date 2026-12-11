@@ -2,11 +2,30 @@
 import Base from '../layouts/Base.astro';
 import TopBar from '../components/TopBar.astro';
 import g from '../data/gallery.json';
+import { readFile } from 'node:fs/promises';
+import exifr from 'exifr';
 
-// Photos alternate between two columns (masonry feel)
-const photos: { image: string; alt?: string }[] = (g as any).photos ?? [];
-const indexed = photos.map((p, i) => ({ ...p, i }));
-const cols = [indexed.filter((p) => p.i % 2 === 0), indexed.filter((p) => p.i % 2 === 1)];
+type Photo = { image: string; alt?: string; date?: string };
+const raw: Photo[] = ((g as any).photos ?? []).filter((p: Photo) => p?.image);
+
+// Date: the one set in the CMS wins; otherwise read when the photo was taken (EXIF).
+async function takenOn(p: Photo): Promise<Date | null> {
+  if (p.date) { const d = new Date(p.date); if (!isNaN(+d)) return d; }
+  if (!p.image.startsWith('/')) return null;
+  try {
+    const buf = await readFile(`./public${decodeURI(p.image)}`);
+    const exif = await exifr.parse(buf, ['DateTimeOriginal', 'CreateDate']);
+    const d = exif?.DateTimeOriginal ?? exif?.CreateDate;
+    return d instanceof Date && !isNaN(+d) ? d : null;
+  } catch { return null; }
+}
+const fmt = (d: Date | null) => d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) // EXIF and CMS dates are both read as plain dates (UTC) : '';
+
+// Newest first; photos with no date keep their order at the end
+const dated = await Promise.all(raw.map(async (p, i) => ({ ...p, d: await takenOn(p), i })));
+dated.sort((a, b) => (b.d ? +b.d : -Infinity) - (a.d ? +a.d : -Infinity) || a.i - b.i);
+const photos = dated.map((p, i) => ({ image: p.image, alt: p.alt ?? '', date: fmt(p.d), i }));
+const cols = [photos.filter((p) => p.i % 2 === 0), photos.filter((p) => p.i % 2 === 1)];
 ---
 <Base title="Unposted">
   <main class="screen">
@@ -32,8 +51,9 @@ const cols = [indexed.filter((p) => p.i % 2 === 0), indexed.filter((p) => p.i % 
   </main>
 
   <dialog class="viewer" aria-label="Photo viewer">
+    <p class="count" aria-live="polite"></p>
     <img class="big" alt="" />
-    <p class="cap"></p>
+    <div class="meta"><p class="cap"></p><p class="when"></p></div>
     <button type="button" class="nav prev" aria-label="Previous photo">‹</button>
     <button type="button" class="nav next" aria-label="Next photo">›</button>
     <button type="button" class="close" aria-label="Close">✕</button>
@@ -43,16 +63,20 @@ const cols = [indexed.filter((p) => p.i % 2 === 0), indexed.filter((p) => p.i % 
 </Base>
 
 <script>
-  const photos: { image: string; alt?: string }[] = JSON.parse(document.getElementById('photos')!.textContent || '[]');
+  const photos: { image: string; alt?: string; date?: string }[] = JSON.parse(document.getElementById('photos')!.textContent || '[]');
   const dlg = document.querySelector<HTMLDialogElement>('.viewer')!;
   const big = dlg.querySelector<HTMLImageElement>('.big')!;
   const cap = dlg.querySelector<HTMLParagraphElement>('.cap')!;
+  const when = dlg.querySelector<HTMLParagraphElement>('.when')!;
+  const count = dlg.querySelector<HTMLParagraphElement>('.count')!;
   let cur = 0;
   const show = (i: number) => {
     cur = (i + photos.length) % photos.length;
     big.src = photos[cur].image;
     big.alt = photos[cur].alt ?? '';
     cap.textContent = photos[cur].alt ?? '';
+    when.textContent = photos[cur].date ?? '';
+    count.textContent = photos.length > 1 ? `${cur + 1} / ${photos.length}` : '';
     dlg.querySelectorAll<HTMLElement>('.nav').forEach((b) => (b.hidden = photos.length < 2));
   };
   document.querySelectorAll<HTMLButtonElement>('.ph').forEach((b) =>
@@ -84,7 +108,11 @@ const cols = [indexed.filter((p) => p.i % 2 === 0), indexed.filter((p) => p.i % 
   .viewer[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
   .viewer::backdrop { background: rgba(0,0,0,.8); }
   .big { max-width: 94vw; max-height: 80dvh; object-fit: contain; border-radius: 12px; }
-  .cap { margin: 0; font-size: 14px; color: var(--soft); min-height: 20px; }
+  .meta { text-align: center; display: flex; flex-direction: column; gap: 4px; padding: 0 20px; }
+  .cap { margin: 0; font-size: 16px; font-weight: 500; color: var(--text); }
+  .when { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+  .cap:empty, .when:empty, .count:empty { display: none; }
+  .count { position: absolute; top: 28px; left: 50%; transform: translateX(-50%); margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--soft); }
   .close, .nav { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2);
     background: rgba(255,255,255,.08); color: #fff; font-size: 22px; cursor: pointer; }
   .close { top: 16px; right: 16px; font-size: 18px; }
