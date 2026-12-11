@@ -2,10 +2,10 @@
   "heading": "Right now",
   "subtitle": "What I’m into these days.",
   "song": {
-    "title": "[Song title]",
-    "artist": "[Artist]",
-    "link": "https://www.youtube.com/watch?v=YOUR_VIDEO_ID",
-    "cover": ""
+    "title": "Flower In A Hurricane",
+    "artist": "Justice",
+    "link": "https://www.youtube.com/watch?v=5dPwBWvmcbQ&list=RD5dPwBWvmcbQ&start_radio=1",
+    "cover": "/uploads/new.png"
   },
   "currently": [
     {
@@ -27,31 +27,26 @@
   ],
   "playlists": [
     {
-      "name": "[Playlist name]",
-      "cover": "",
-      "link": "https://music.youtube.com/playlist?list=YOUR_PLAYLIST_ID"
+      "name": "2026 Top Songs",
+      "link": "https://www.youtube.com/playlist?list=PLczqOCesaAwY"
     },
     {
-      "name": "[Playlist name]",
-      "cover": "",
-      "link": "https://music.youtube.com/playlist?list=YOUR_PLAYLIST_ID"
+      "name": "After Hours",
+      "link": "https://www.youtube.com/playlist?list=PLCTy8hhwgQ-4iPAUsJ3BkkN_jOI009F8Y"
     },
     {
-      "name": "[Playlist name]",
-      "cover": "",
-      "link": "https://music.youtube.com/playlist?list=YOUR_PLAYLIST_ID"
+      "name": "Aiyayo FM",
+      "link": "https://www.youtube.com/playlist?list=PLCTy8hhwgQ-591OKOnP1RORjanlhY_KXz"
     }
   ],
   "recentlyFinished": {
     "kind": "Show",
     "title": "[Title]",
-    "take": "[One-line take]",
-    "image": ""
+    "take": "[One-line take]"
   },
   "obsession": {
     "title": "[Thing you can’t stop]",
-    "note": "[Why]",
-    "image": ""
+    "note": "[Why]"
   },
   "hotTake": "[Your unpopular opinion]"
 }
