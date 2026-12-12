@@ -33,7 +33,7 @@
     ]
   },
   "personal": {
-    "bio": "Hi, I'm Jey from Madurai. I'm a simple guy who loves chai, movies and good conversations. ",
+    "bio": "Hi, I'm Jey from Madurai. I'm a simple guy who loves chai, movies and adventures. ",
     "facts": [
       {
         "label": "Home town",
@@ -49,7 +49,7 @@
       },
       {
         "label": "Fuelled by",
-        "value": "Chaai"
+        "value": "Chai"
       }
     ],
     "interests": [
