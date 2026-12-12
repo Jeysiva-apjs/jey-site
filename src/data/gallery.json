@@ -3,8 +3,13 @@
   "subtitle": "Pics that never made it to the feed.",
   "photos": [
     {
-      "image": "/uploads/IMG_2012.jpeg",
-      "alt": "Shopping"
+      "image": "/uploads/IMG_2012 Copy.jpeg",
+      "alt": "Shopping",
+      "date": "2026-12-12"
+    },
+    {
+      "image": "/uploads/IMG_1924.jpeg",
+      "date": "2026-12-12"
     }
   ]
 }
