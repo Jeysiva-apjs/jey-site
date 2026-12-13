@@ -3,6 +3,7 @@ name: Hawas Sapphire
 verdict: BUY
 brand: Rasasi
 notes: Fruity - Floral - Musky
+season: Summer
 take: >-
   Good – tropical guava and blackcurrant. Lasts long, though the guava is very
   heavy 
