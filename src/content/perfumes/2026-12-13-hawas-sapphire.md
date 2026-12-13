@@ -1,6 +1,6 @@
 ---
 name: Hawas Sapphire
-verdict: BUY
+verdict: SKIP
 brand: Rasasi
 notes: Fruity - Floral - Musky
 season: Summer
