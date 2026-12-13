@@ -8,6 +8,6 @@ take: >-
   looks like.
 poster: /uploads/IMG_2136.jpeg
 date: 2026-12-11
-favourite: false
+favourite: true
 rewatched: 5 times
 ---
