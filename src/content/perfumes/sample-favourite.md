@@ -3,7 +3,7 @@ name: Turathi Electric
 verdict: BUY
 brand: Afnan
 notes: Fresh - Fruity - Woody
-bestFor: Daily
+bestFor: Office
 season: Summer
 take: Uplifting – an instant mood-lifter every time I wear it.
 image: /uploads/Screenshot 2026-12-13 at 12.29.11 PM.png
