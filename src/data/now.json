@@ -2,27 +2,27 @@
   "heading": "Right now",
   "subtitle": "What I’m into these days.",
   "song": {
-    "title": "Flower In A Hurricane",
-    "artist": "Justice",
-    "link": "https://www.youtube.com/watch?v=5dPwBWvmcbQ&list=RD5dPwBWvmcbQ&start_radio=1",
-    "cover": "/uploads/new.png"
+    "title": "Hong Kong (feat. 王菲季候風)",
+    "artist": "The Weeknd ",
+    "link": "https://www.youtube.com/watch?v=hX9S94XsySk&list=RD5dPwBWvmcbQ&index=2",
+    "cover": "/uploads/Screenshot 2026-12-13 at 11.16.36 AM.png"
   },
   "currently": [
     {
       "label": "Watching",
-      "value": "[Show]"
+      "value": "SAKAMOTO DAYS"
     },
     {
       "label": "Reading",
-      "value": "[Book]"
+      "value": "Average Sucks"
     },
     {
       "label": "Learning",
-      "value": "[Skill]"
+      "value": "Planning...."
     },
     {
       "label": "On my mind",
-      "value": "[Anything]"
+      "value": "New start"
     }
   ],
   "playlists": [
@@ -40,13 +40,13 @@
     }
   ],
   "recentlyFinished": {
-    "kind": "Show",
-    "title": "[Title]",
-    "take": "[One-line take]"
+    "kind": "Podcast",
+    "title": "Corporate Is Becoming The Villain For The Youth | Sandeep Das | FO595 Raj Shamani",
+    "take": "Prioritize Outcomes, Embrace Skill Stacking and Be Strategically Selfish"
   },
   "obsession": {
-    "title": "[Thing you can’t stop]",
-    "note": "[Why]"
+    "title": "Perfumes",
+    "note": "I want to find my signature perfume"
   },
-  "hotTake": "[Your unpopular opinion]"
+  "hotTake": "Chai is the best drink. No debate, no comparison."
 }
