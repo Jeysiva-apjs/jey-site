@@ -4,7 +4,8 @@ verdict: BUY
 brand: Rasasi
 notes: Fruity - Floral - Musky
 take: >-
-  Good – tropical guava and blackcurrant over soft musk. Lasts long, though the
-  guava is very heavy and can get bothersome.
+  Good – tropical guava and blackcurrant. Lasts long, though the guava is very
+  heavy 
+image: /uploads/Screenshot 2026-12-13 at 12.46.37 PM.png
 date: 2026-12-13
 ---
