@@ -9,7 +9,17 @@
     },
     {
       "image": "/uploads/IMG_1924.jpeg",
+      "alt": "Late night chai",
       "date": "2026-12-11"
+    },
+    {
+      "image": "/uploads/IMG_1526.jpeg",
+      "date": "2026-12-13"
+    },
+    {
+      "image": "/uploads/IMG_0799.jpeg",
+      "alt": "Pure bliss",
+      "date": "2026-12-13"
     }
   ]
 }
