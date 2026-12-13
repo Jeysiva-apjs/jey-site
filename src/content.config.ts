@@ -28,6 +28,7 @@ const perfumes = defineCollection({
     verdict: z.enum(['BUY', 'SKIP']),
     notes: z.string().optional(),
     bestFor: z.string().optional(),
+    season: z.string().optional(),          // e.g. Summer, All year
     lasts: z.string().optional(),
     image: z.string().optional(),
     take: z.string().optional(),

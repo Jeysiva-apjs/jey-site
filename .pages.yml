@@ -49,12 +49,18 @@ content:
         required: true
       - { name: brand, label: Brand, type: string }
       - { name: notes, label: Notes, type: string }
-      - { name: bestFor, label: Best for, type: string }
+      - name: bestFor
+        label: Best for
+        type: select
+        options: { values: [Daily, Office, Date, Night out, Party, Gym, Wedding] }
+      - name: season
+        label: Season
+        type: select
+        options: { values: [Summer, Winter, Monsoon, All year] }
       - { name: lasts, label: "Lasts (e.g. 8h)", type: string }
       - { name: take, label: One-line take, type: string }
       - { name: image, label: Photo, type: image }
       - { name: date, label: Date tried, type: date }
-      - { name: favourite, label: Signature scent?, type: boolean }
 
   - name: home
     label: Home screen

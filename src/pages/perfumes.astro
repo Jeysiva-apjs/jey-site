@@ -1,32 +1,72 @@
 ---
 import Base from '../layouts/Base.astro';
 import TopBar from '../components/TopBar.astro';
-import Reviews from '../components/Reviews.astro';
 import { getCollection } from 'astro:content';
 
 const all = await getCollection('perfumes');
-const byDate = (a: any, b: any) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0);
-const fav = all.find((p) => p.data.favourite)?.data;
-const items = all.filter((p) => !p.data.favourite).sort(byDate).map(({ data: d }) => ({
-  title: d.name,
-  meta: [d.brand, d.bestFor && `Best for ${d.bestFor}`].filter(Boolean).join(' · '),
-  verdict: d.verdict, image: d.image, take: d.take,
-}));
+const time = (p: any) => p.data.date?.getTime() ?? 0;
+const src = (p?: string) => (p ? encodeURI(p) : '');
+const chips = (d: any) => [d.lasts && `Lasts ${d.lasts}`, d.bestFor, d.season].filter(Boolean) as string[];
+
+// All reviews, newest first
+const recent = all.sort((a, b) => time(b) - time(a)).map((p) => p.data);
 ---
 <Base title="Perfumes">
   <main class="screen">
     <TopBar tag="Perfumes" />
-    <Reviews
-      tag="Perfumes"
-      heading="Buy or skip"
-      subtitle="Sniffed, worn, judged. Always test first."
-      verdicts={['BUY', 'SKIP']}
-      favourite={fav && {
-        title: fav.name, meta: [fav.brand, fav.notes].filter(Boolean).join(' · '), verdict: fav.verdict, image: fav.image, take: fav.take,
-        extra: ['My signature scent', fav.lasts && `Lasts ${fav.lasts}`].filter(Boolean).join(' · '),
-      }}
-      items={items}
-      icon='<rect x="6" y="9" width="12" height="12" rx="3"/><path d="M10 9V6h4v3M12 3v3"/>'
-    />
+    <div>
+      <h1 class="page">Buy or skip</h1>
+      <p class="sub">Sniffed, worn, judged. Always test first.</p>
+    </div>
+
+    <section class="panel">
+      <div class="chips" role="group" aria-label="Filter by verdict">
+        <button type="button" class="chip" data-f="ALL" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-f="BUY" aria-pressed="false">Buy</button>
+        <button type="button" class="chip" data-f="SKIP" aria-pressed="false">Skip</button>
+      </div>
+      <ul class="list">
+        {recent.map((d) => (
+          <li class="card item" data-v={d.verdict}>
+            {d.image && <img class="thumb mini" src={src(d.image)} alt="" loading="lazy" />}
+            <div class="itext">
+              <b>{d.name}</b>
+              {(d.brand || d.notes) && <span class="muted xs">{[d.brand, d.notes].filter(Boolean).join(' · ')}</span>}
+              {chips(d).length > 0 && <span class="tags">{chips(d).map((c) => <span class="tag">{c}</span>)}</span>}
+              {d.take && <span class="soft small">{d.take}</span>}
+            </div>
+            <span class={`badge ${d.verdict}`}>{d.verdict}</span>
+          </li>
+        ))}
+        {recent.length === 0 && <li class="muted small">Nothing here yet.</li>}
+      </ul>
+    </section>
+
   </main>
 </Base>
+
+<script>
+  const fs = document.querySelectorAll<HTMLButtonElement>('[data-f]');
+  fs.forEach((c) => c.addEventListener('click', () => {
+    fs.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    document.querySelectorAll<HTMLElement>('[data-v]').forEach((li) => {
+      li.hidden = c.dataset.f !== 'ALL' && li.dataset.v !== c.dataset.f;
+    });
+  }));
+</script>
+
+<style>
+  .panel { display: flex; flex-direction: column; gap: 14px; }
+  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .item { padding: 12px; display: flex; gap: 12px; align-items: center; }
+  .item[hidden] { display: none; }
+  .mini { width: 52px; height: 68px; border-radius: 10px; }
+  .itext { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .itext b { font-size: 15px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 999px; color: #e2e8f0;
+    background: color-mix(in srgb, var(--glow) 20%, #0b0a26); border: 1px solid rgba(165,243,252,.15); }
+  .small { font-size: 13px; line-height: 1.4; }
+  .xs { font-size: 12px; }
+  .soft { color: var(--soft); }
+</style>
