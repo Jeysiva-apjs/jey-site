@@ -90,7 +90,7 @@ const dock = [
       const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || out.success === false) throw new Error();
-      form.reset(); form.classList.add('sent'); status.textContent = 'Sent! Your secret is safe with me.';
+      form.reset(); form.classList.add('sent'); status.textContent = 'Sent! Thanks 💌';
       send.textContent = 'Send';
     } catch {
       status.textContent = 'Couldn’t send. Check your connection and try again.';
