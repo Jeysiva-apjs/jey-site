@@ -7,7 +7,7 @@ media:
 
 content:
   - name: movies
-    label: Movies
+    label: Movies & shows
     type: collection
     path: src/content/movies
     view:
@@ -20,12 +20,17 @@ content:
         type: select
         options: { values: [WATCH, SKIP] }
         required: true
+      - name: type
+        label: Type
+        type: select
+        options: { values: [Movie, Series] }
+      - { name: seasons, label: "Seasons watched (series only, e.g. S1–S3)", type: string }
       - { name: genre, label: Genre, type: string }
       - { name: year, label: Year, type: string }
       - { name: take, label: One-line take, type: string }
       - { name: poster, label: Poster, type: image }
       - { name: date, label: Date watched, type: date }
-      - { name: favourite, label: All-time favourite?, type: boolean }
+      - { name: favourite, label: "All-time favourite? (shows in the Favourites tab)", type: boolean }
       - { name: rewatched, label: "Rewatched (favourite only, e.g. 7 times)", type: string }
 
   - name: perfumes

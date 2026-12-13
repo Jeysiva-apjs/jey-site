@@ -1,28 +1,111 @@
 ---
 import Base from '../layouts/Base.astro';
 import TopBar from '../components/TopBar.astro';
-import Reviews from '../components/Reviews.astro';
 import { getCollection } from 'astro:content';
 
 const all = await getCollection('movies');
-const byDate = (a: any, b: any) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0);
-const meta = (d: any) => [d.genre, d.year].filter(Boolean).join(' · ');
-const fav = all.find((m) => m.data.favourite)?.data;
-const items = all.filter((m) => !m.data.favourite).sort(byDate).map(({ data: d }) => ({
-  title: d.title, meta: meta(d), verdict: d.verdict, image: d.poster, take: d.take,
-}));
+const time = (m: any) => m.data.date?.getTime() ?? 0;
+const src = (p?: string) => (p ? encodeURI(p) : '');
+const meta = (d: any) => [d.genre?.trim(), d.year, d.type === 'Series' && d.seasons].filter(Boolean).join(' · ');
+
+// Tab 1: recent reviews (newest first). Tab 2: every title ticked as an all-time favourite.
+const recent = all.filter((m) => !m.data.favourite).sort((a, b) => time(b) - time(a)).map((m) => m.data);
+const favs = all.filter((m) => m.data.favourite).sort((a, b) => time(b) - time(a)).map((m) => m.data);
 ---
-<Base title="Movies">
+<Base title="Movies & shows">
   <main class="screen">
-    <TopBar tag="Movies" />
-    <Reviews
-      tag="Movies"
-      heading="Watch or skip"
-      subtitle="My taste, my verdicts. No hard feelings."
-      verdicts={['WATCH', 'SKIP']}
-      favourite={fav && { title: fav.title, meta: meta(fav), verdict: fav.verdict, image: fav.poster, take: fav.take, extra: fav.rewatched ? `Rewatched ${fav.rewatched}` : undefined }}
-      items={items}
-      icon='<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M7 6l2-3M13 6l2-3"/>'
-    />
+    <TopBar tag="Movies & shows" />
+    <div>
+      <h1 class="page">Watch or skip</h1>
+      <p class="sub">My taste, my verdicts. No hard feelings.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Movies and shows">
+      <button type="button" role="tab" id="tab-recent" aria-controls="panel-recent" aria-selected="true" data-tab="recent">Recently watched</button>
+      <button type="button" role="tab" id="tab-favs" aria-controls="panel-favs" aria-selected="false" data-tab="favs">All-time favourites</button>
+    </div>
+
+    <section id="panel-recent" role="tabpanel" aria-labelledby="tab-recent" data-panel="recent" class="panel">
+      <div class="chips" role="group" aria-label="Filter by verdict">
+        <button type="button" class="chip" data-f="ALL" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-f="WATCH" aria-pressed="false">Watch</button>
+        <button type="button" class="chip" data-f="SKIP" aria-pressed="false">Skip</button>
+      </div>
+      <ul class="list">
+        {recent.map((d) => (
+          <li class="card item" data-v={d.verdict}>
+            {d.poster && <img class="thumb mini" src={src(d.poster)} alt="" loading="lazy" />}
+            <div class="itext">
+              <span class="kind">{d.type === 'Series' ? 'SERIES' : 'MOVIE'}</span>
+              <b>{d.title}</b>
+              {meta(d) && <span class="muted xs">{meta(d)}</span>}
+              {d.take && <span class="soft small">{d.take}</span>}
+            </div>
+            <span class={`badge ${d.verdict}`}>{d.verdict}</span>
+          </li>
+        ))}
+        {recent.length === 0 && <li class="muted small">Nothing here yet.</li>}
+      </ul>
+    </section>
+
+    <section id="panel-favs" role="tabpanel" aria-labelledby="tab-favs" data-panel="favs" class="panel" hidden>
+      <div class="shelf">
+        {favs.map((d) => (
+          <figure class="fav">
+            {d.poster
+              ? <img src={src(d.poster)} alt={`${d.title} poster`} loading="lazy" />
+              : <span class="noposter" aria-hidden="true">{d.title}</span>}
+            <figcaption>
+              <span class="kind">{d.type === 'Series' ? 'SERIES' : 'MOVIE'}</span>
+              <b>{d.title}</b>
+              {d.rewatched && <span class="muted xs">Rewatched {d.rewatched}</span>}
+              {d.take && <span class="soft small">{d.take}</span>}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      {favs.length === 0 && <p class="muted small">Tick “All-time favourite” in the CMS to add titles here.</p>}
+    </section>
   </main>
 </Base>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tab]');
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+    document.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== t.dataset.tab; });
+  }));
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-f]');
+  chips.forEach((c) => c.addEventListener('click', () => {
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+    document.querySelectorAll<HTMLElement>('[data-v]').forEach((li) => {
+      li.hidden = c.dataset.f !== 'ALL' && li.dataset.v !== c.dataset.f;
+    });
+  }));
+</script>
+
+<style>
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+  .tabs button { font: 700 14px var(--sans); min-height: 44px; border-radius: 999px; border: 0; cursor: pointer; background: transparent; color: var(--soft); }
+  .tabs button[aria-selected="true"] { background: var(--text); color: var(--bg); }
+  .panel { display: flex; flex-direction: column; gap: 14px; }
+  .panel[hidden] { display: none; }
+  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .item { padding: 12px; display: flex; gap: 12px; align-items: center; }
+  .item[hidden] { display: none; }
+  .mini { width: 52px; height: 74px; border-radius: 8px; }
+  .itext { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .itext b { font-size: 15px; }
+  .kind { align-self: flex-start; font-family: var(--mono); font-size: 9px; letter-spacing: .12em; color: var(--cyan);
+    padding: 2px 6px; border-radius: 5px; background: color-mix(in srgb, var(--glow) 20%, #0b0a26); }
+  .small { font-size: 13px; line-height: 1.4; }
+  .xs { font-size: 12px; }
+  .soft { color: var(--soft); }
+  .shelf { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+  .fav { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .fav img, .noposter { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 14px; border: 1px solid rgba(165,243,252,.2); }
+  .noposter { display: flex; align-items: center; justify-content: center; padding: 10px; text-align: center; font-weight: 700;
+    background: color-mix(in srgb, var(--glow) 18%, #0b0a26); }
+  figcaption { display: flex; flex-direction: column; gap: 3px; }
+  figcaption b { font-size: 15px; }
+</style>
