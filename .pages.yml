@@ -60,6 +60,7 @@ content:
       - { name: status, label: Status line, type: string }
       - { name: welcome, label: Welcome line, type: string }
       - { name: glow, label: "Glow colour (hex)", type: string }
+      - { name: messageKey, label: "Anonymous messages: Web3Forms access key", type: string }
       - name: socials
         label: Social links
         type: object
@@ -67,7 +68,6 @@ content:
           - { name: instagram, type: string }
           - { name: linkedin, type: string }
           - { name: email, type: string }
-          - { name: anonymous, label: "Anonymous message link (e.g. NGL)", type: string }
 
   - name: about
     label: About
