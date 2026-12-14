@@ -3,7 +3,7 @@ name: Club De Nuit Iconic
 verdict: BUY
 brand: Armaf
 notes: Fresh - Citrus - Woody
-bestFor: Office
+bestFor: Daily
 season: Summer
 take: >-
   a clean citrus-woody scent. Non-offensive and good for any occasion, safe for
