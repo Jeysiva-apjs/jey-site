@@ -10,11 +10,11 @@
   "currently": [
     {
       "label": "Watching",
-      "value": "SAKAMOTO DAYS"
+      "value": "Na"
     },
     {
       "label": "Reading",
-      "value": "Average Sucks"
+      "value": "Na"
     },
     {
       "label": "Learning",
@@ -22,21 +22,29 @@
     },
     {
       "label": "On my mind",
-      "value": "New start"
+      "value": "Na"
     }
   ],
   "playlists": [
     {
+      "name": "Weeknd Mix",
+      "cover": "/uploads/playlist-weeknd-mix.png",
+      "link": "https://www.youtube.com/playlist?list=PLeqXK8dBOlUY"
+    },
+    {
       "name": "2026 Top Songs",
+      "cover": "/uploads/playlist-2026-top-songs.png",
       "link": "https://www.youtube.com/playlist?list=PLczqOCesaAwY"
     },
     {
-      "name": "After Hours",
-      "link": "https://www.youtube.com/playlist?list=PLCTy8hhwgQ-4iPAUsJ3BkkN_jOI009F8Y"
+      "name": "Aiyayo FM",
+      "cover": "/uploads/playlist-aiyayo-fm.png",
+      "link": "https://www.youtube.com/playlist?list=PLCTy8hhwgQ-591OKOnP1RORjanlhY_KXz"
     },
     {
-      "name": "Aiyayo FM",
-      "link": "https://www.youtube.com/playlist?list=PLCTy8hhwgQ-591OKOnP1RORjanlhY_KXz"
+      "name": "After Hours",
+      "cover": "/uploads/playlist-after-hours.png",
+      "link": "https://www.youtube.com/playlist?list=PLCTy8hhwgQ-4iPAUsJ3BkkN_jOI009F8Y"
     }
   ],
   "recentlyFinished": {
