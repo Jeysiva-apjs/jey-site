@@ -57,7 +57,15 @@
   },
   "hotTakes": [
     {
-      "text": "Chai is the best drink. No debate, no comparison.",
+      "text": "Chai is the best drink. No debate.",
+      "date": "2026-12-14"
+    },
+    {
+      "text": "YouTube Premium is the only subscription that's actually worth it.",
+      "date": "2026-12-14"
+    },
+    {
+      "text": "Waterfalls > beaches and mountains.",
       "date": "2026-12-14"
     }
   ]
