@@ -4,6 +4,7 @@ verdict: BUY
 brand: Armaf
 notes: Fresh - Citrus - Woody
 bestFor: Office
+season: Summer
 take: >-
   a clean citrus-woody scent. Non-offensive and good for any occasion, safe for
   office use but not very exciting.
