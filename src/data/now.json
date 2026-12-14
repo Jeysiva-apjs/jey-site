@@ -55,5 +55,10 @@
   "obsession": {
     "title": "Perfumes"
   },
-  "hotTake": "Chai is the best drink. No debate, no comparison."
+  "hotTakes": [
+    {
+      "text": "Chai is the best drink. No debate, no comparison.",
+      "date": "2026-12-14"
+    }
+  ]
 }

@@ -160,7 +160,13 @@ content:
           - { name: title, type: string }
           - { name: note, label: "Why (optional)", type: string }
           - { name: image, label: "Photo (optional)", type: image }
-      - { name: hotTake, label: Hot take, type: text }
+      - name: hotTakes
+        label: Hot takes
+        type: object
+        list: true
+        fields:
+          - { name: text, label: Hot take, type: text }
+          - { name: date, label: "Date (optional)", type: date }
 
   - name: gallery
     label: Unposted (gallery)
