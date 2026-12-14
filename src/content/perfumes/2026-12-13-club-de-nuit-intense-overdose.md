@@ -1,9 +1,10 @@
 ---
 name: Club De Nuit Intense Overdose
-verdict: SKIP
+verdict: BUY
 brand: Armaf
 notes: Smoky - Fruity - Woody
 bestFor: Party
+season: Winter
 take: >-
   a smoky pineapple scent, basically a stronger CDNI, so it feels redundant. Too
   heavy for hot weather; okay for parties.
