@@ -1,6 +1,6 @@
 ---
 name: Club De Nuit Intense Overdose
-verdict: BUY
+verdict: SKIP
 brand: Armaf
 notes: Smoky - Fruity - Woody
 bestFor: Party
