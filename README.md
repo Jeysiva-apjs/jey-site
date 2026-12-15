@@ -12,7 +12,7 @@ Jey's personal link-in-bio site — space theme, mobile-first. Built with [Astro
 | Perfumes | `/perfumes` | `src/content/perfumes/*.md` (one file per perfume) |
 | Unposted | `/unposted` | `src/data/gallery.json` + images in `public/uploads/` |
 | Right now | `/now` | `src/data/now.json` |
-| Wishlist | `/wishlist` | `src/data/gifts.json` |
+| Wishlist (hidden) | `/wishlist` | `src/data/gifts.json` |
 
 ## Updating content (easiest: phone)
 
