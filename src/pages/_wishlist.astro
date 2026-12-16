@@ -12,7 +12,7 @@ const colors = ['#0f766e', '#be185d', '#4338ca', '#b45309', '#7c2d12', '#581c87'
 
     <div class="card feature msg">
       <div class="t">{g.title}</div>
-      <p>{g.message}</p>
+      {g.message && <p>{g.message}</p>}
     </div>
 
     <ul class="list">
