@@ -198,3 +198,4 @@ content:
         fields:
           - { name: name, type: string }
           - { name: link, label: Shop link, type: string }
+          - { name: image, label: "Photo (optional, square works best)", type: image }
