@@ -5,19 +5,23 @@
   "gifts": [
     {
       "name": "G-Shock GA-2300-8A",
-      "link": "https://www.casio.com/in/watches/gshock/product.GA-2300-8A/"
+      "link": "https://www.casio.com/in/watches/gshock/product.GA-2300-8A/",
+      "image": "/uploads/IMG_2218.jpeg"
     },
     {
       "name": "G-Shock GBD-300-1DR",
-      "link": "https://www.casio.com/in/watches/gshock/product.GBD-300-1/"
+      "link": "https://www.casio.com/in/watches/gshock/product.GBD-300-1/",
+      "image": "/uploads/IMG_2219.jpeg"
     },
     {
       "name": "Afnan Turathi Electric",
-      "link": "https://www.perfumenetwork.in/collections/aroma-of-middle-east/products/afnan-turathi-electric-eau-de-parfum-for-men"
+      "link": "https://www.perfumenetwork.in/collections/aroma-of-middle-east/products/afnan-turathi-electric-eau-de-parfum-for-men",
+      "image": "/uploads/Screenshot 2026-12-13 at 12.29.11 PM.png"
     },
     {
       "name": "Afnan Rare Reef",
-      "link": "https://www.perfumenetwork.in/products/afnan-rare-reef-extrait-de-parfum-for-men?srsltid=AY6E961U00HTq3ddVs-bcBTaeta8LufrBtTBO5EwatDS-vUIH43Sos8Y"
+      "link": "https://www.perfumenetwork.in/products/afnan-rare-reef-extrait-de-parfum-for-men?srsltid=AY6E961U00HTq3ddVs-bcBTaeta8LufrBtTBO5EwatDS-vUIH43Sos8Y",
+      "image": "/uploads/Screenshot 2026-12-13 at 12.25.06 PM.png"
     }
   ]
 }
