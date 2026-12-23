@@ -4,12 +4,11 @@ import TopBar from '../components/TopBar.astro';
 import { getCollection } from 'astro:content';
 
 const all = await getCollection('perfumes');
-const time = (p: any) => p.data.date?.getTime() ?? 0;
 const src = (p?: string) => (p ? encodeURI(p) : '');
 const chips = (d: any) => [d.lasts && `Lasts ${d.lasts}`, d.bestFor, d.season].filter(Boolean) as string[];
 
-// All reviews, newest first
-const recent = all.sort((a, b) => time(b) - time(a)).map((p) => p.data);
+// All reviews; the inline script below the list shuffles them on every visit
+const recent = all.map((p) => p.data);
 ---
 <Base title="Perfumes">
   <main class="screen">
@@ -40,6 +39,18 @@ const recent = all.sort((a, b) => time(b) - time(a)).map((p) => p.data);
         ))}
         {recent.length === 0 && <li class="muted small">Nothing here yet.</li>}
       </ul>
+      <script is:inline>
+        // Random order on each page load (runs before paint, so nothing jumps)
+        (() => {
+          const list = document.currentScript.previousElementSibling;
+          const items = [...list.children];
+          for (let i = items.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [items[i], items[j]] = [items[j], items[i]];
+          }
+          list.append(...items);
+        })();
+      </script>
     </section>
 
   </main>
